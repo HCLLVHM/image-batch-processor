@@ -1,0 +1,117 @@
+# Image Batch Processor
+
+A desktop tool that batch-processes product / part / mock-up photos: resize, crop, enhance, watermark and convert
+hundreds or thousands of images in one run. All core algorithms run locally; optionally plug in YOLO + SAM for
+AI-powered cropping.
+
+Single-file Python + Tkinter app. UI is available in **Chinese / English / Tiếng Việt**.
+
+> 中文说明见 [README.md](README.md)
+
+## Features
+
+| Area | What it does |
+| --- | --- |
+| Resize | Target size (e.g. 800x800), percentage scaling, rotation, background colour fill |
+| Crop | 5 crop strategies, centre crop, manual box selection, AI crop (YOLO detect + SAM segment) |
+| Enhance | Brightness, contrast, saturation, rounded corners, outline |
+| Output | Watermark, format conversion (jpg / png / webp / bmp / tif) |
+| Batch | Recursive subfolders, multithreading, name-conflict detection with auto rename |
+| UX | Presets, dark mode, 3 languages, live log, stop-and-resume |
+
+## Quick start
+
+### Option 1 — prebuilt exe (no Python required)
+
+Download the latest `ImgProc_V15_Multi_Lite.exe` from
+[Releases](https://github.com/HCLLVHM/image-batch-processor/releases/latest) and double-click it.
+
+> This is the **Lite** build: all basic image processing, small and fast, but it does **not** bundle
+> torch / ultralytics, so AI cropping is unavailable. Use the source route below for that.
+
+### Option 2 — run from source
+
+```bash
+# Python 3.9+
+pip install -r requirements.txt
+python imgproc.py
+```
+
+On Windows you can also double-click `run.bat`.
+
+## Documentation
+
+- [Usage guide](docs/使用说明.md) (Chinese) — startup options, full workflow, settings, cloud AI, config files, FAQ
+- [Model training & deployment](docs/模型训练.md) (Chinese) — annotate, split, train a custom YOLO model and deploy it
+
+## Optional: AI cropping
+
+No model files ship with this repo (they are too large). To enable AI cropping, download the weights and put them
+**next to the program** (same folder as `imgproc.py` or the exe). The app scans that folder for `*.pt` / `*.pth`
+at startup:
+
+| Model | Purpose | Source |
+| --- | --- | --- |
+| `yolov8n.pt` / `yolov8s.pt` / `yolov8m.pt` | Object detection | https://github.com/ultralytics/ultralytics |
+| `sam_vit_b_01ec64.pth` / `mobile_sam.pt` | Fine segmentation | https://github.com/facebookresearch/segment-anything |
+
+Then install the optional dependencies:
+
+```bash
+pip install ultralytics
+pip install torch torchvision
+pip install git+https://github.com/facebookresearch/segment-anything.git
+```
+
+Without them the app still starts fine and silently falls back to image-library / colour-difference heuristics.
+
+Generic COCO weights only know 80 everyday classes and often mis-frame a specific product. See
+[Model training & deployment](docs/模型训练.md) to train a dedicated model. A minimal runnable example dataset
+lives in `dataset/examples/`.
+
+## Building
+
+Two PyInstaller specs are provided:
+
+- `Lite.spec` — basic image processing only, small and fast
+- `AI.spec` — bundles torch / ultralytics / segment-anything, large
+
+```bash
+pyinstaller Lite.spec
+pyinstaller AI.spec
+```
+
+Output goes to `dist/` (git-ignored). The exe attached to Releases is built with the Lite spec.
+
+## Configuration files
+
+Runtime presets and UI settings are stored in the user home directory (never in the repo):
+
+- `~/.imgtool_presets_v130.json`
+- `~/.imgtool_sizes_v130.json`
+- `~/.imgtool_config_v130.json`
+- `~/.imgtool_library_v130.json`
+
+The cloud AI-refine API key is encrypted with Windows DPAPI and stored as `.imgproc_ai_secret` next to the program.
+
+## Repository layout
+
+```
+imgproc.py            main program (single file, ~3800 lines)
+run.bat               Windows launcher
+requirements.txt      dependencies
+icon.ico              application icon
+Lite.spec             PyInstaller Lite build config
+AI.spec               PyInstaller full build config
+docs/                 usage guide, model training guide
+tools/                labelme2yolo.py / split_dataset.py / train_yolo.py
+dataset/examples/     demo dataset (3 images + YOLO labels)
+```
+
+## License
+
+Source code is released under the **MIT** license — see [LICENSE](LICENSE).
+
+Note: the optional [ultralytics](https://github.com/ultralytics/ultralytics) dependency (YOLOv8) is **AGPL-3.0**,
+and so are its pretrained weights; Segment Anything is Apache-2.0. Evaluate the AGPL obligations before distributing
+a build that includes YOLO. Local use is unaffected.

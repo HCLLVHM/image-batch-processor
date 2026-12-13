@@ -1,0 +1,23 @@
+# Changelog
+
+格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [1.0.0] - 2026-12-13
+
+首次公开发布。
+
+### 新增
+- 单文件 Tkinter 图形界面，三语（中文 / English / Tiếng Việt）
+- 尺寸：目标尺寸、百分比缩放、旋转、背景色填充
+- 裁切：5 种裁切策略、居中裁切、手动框选、AI 智能裁切（YOLO + SAM）
+- 增强：亮度 / 对比度 / 饱和度 / 圆角 / 描边 / 水印
+- 输出：格式转换（jpg / png / webp / bmp / tif），覆盖原图前自动备份
+- 批量：递归子文件夹、多线程并发、同名冲突检测与自动改名、失败清单
+- 体验：参数预设、暗黑模式、实时日志与速度估算、处理中可停止
+- 云端 AI 精修（可选）：Gemini / OpenAI 兼容接口，密钥用 Windows DPAPI 加密存储，支持单批与每日费用上限
+- 文档：`docs/使用说明.md`、`docs/模型训练.md`
+- 工具：`tools/labelme2yolo.py`、`tools/split_dataset.py`、`tools/train_yolo.py`
+
+### 已知限制
+- AI 裁切需要自行下载模型权重，仓库不附带（体积原因）
+- 预编译 exe 仅提供 Lite 版，AI 相关功能需从源码运行

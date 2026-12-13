@@ -4,6 +4,8 @@
 
 纯 Python + Tkinter 单文件实现，界面支持 **中文 / English / Tiếng Việt**。
 
+> English README: [README.en.md](README.en.md)
+
 ## 功能
 
 | 分类 | 能力 |
@@ -19,7 +21,7 @@
 
 ### 方式一：直接用打包好的 exe（免安装 Python）
 
-下载 [`release/ImgProc_V15_Multi_Lite.exe`](release/ImgProc_V15_Multi_Lite.exe)，双击运行。
+到 [Releases](https://github.com/HCLLVHM/image-batch-processor/releases/latest) 下载 `ImgProc_V15_Multi_Lite.exe`，双击运行。
 
 > 这是**轻量版**：包含全部基础图像处理，体积小、启动快，但**不含** AI 裁切所需的 torch / ultralytics。
 > 需要 AI 裁切时请用下面的源码方式。
@@ -100,8 +102,10 @@ AI.spec               PyInstaller 完整版打包配置
 docs/                 使用说明、模型训练文档
 tools/                labelme2yolo.py / split_dataset.py / train_yolo.py
 dataset/examples/     演示数据集（3 张图 + YOLO 标注）
-release/              预编译的轻量版 exe
+.github/              CI 工作流与 issue 模板
 ```
+
+预编译的 exe 不放进仓库（体积原因），统一走 [Releases](https://github.com/HCLLVHM/image-batch-processor/releases) 下载。
 
 ## License
 
