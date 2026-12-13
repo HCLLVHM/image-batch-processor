@@ -6,6 +6,9 @@
 
 > English README: [README.en.md](README.en.md)
 
+<p align="center"><img src="docs/screenshots/main.png" alt="界面截图" width="100%" /></p>
+<p align="center"><sub>主界面：左侧是参数区（尺寸 / 裁切 / 旋转 / 缩放 / 手动裁剪），右侧实时预览，底部一键批量处理</sub></p>
+
 ## 功能
 
 | 分类 | 能力 |

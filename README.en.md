@@ -8,6 +8,9 @@ Single-file Python + Tkinter app. UI is available in **Chinese / English / Tiế
 
 > 中文说明见 [README.md](README.md)
 
+<p align="center"><img src="docs/screenshots/main.png" alt="Main window" width="100%" /></p>
+<p align="center"><sub>Main window: parameters on the left (size / crop / rotate / scale / manual crop), live preview on the right, one-click batch run at the bottom</sub></p>
+
 ## Features
 
 | Area | What it does |
