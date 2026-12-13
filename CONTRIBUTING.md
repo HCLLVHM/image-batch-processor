@@ -27,7 +27,7 @@ AI 相关功能需要额外依赖，见 [docs/模型训练.md](docs/模型训练
 - 保持 `imgproc.py` 单文件可分发的特性：新增依赖必须写进 `requirements.txt` 并做成**可选**（`try/except ImportError`）
 - 界面文案走三语字典，中文 / English / Tiếng Việt 三份都要补齐
 - 后台线程里不要碰任何 Tk 对象（历史崩溃根因），UI 更新统一回到主线程
-- 提交前跑一遍 `python -m compileall -q imgproc.py tools`
+- 提交前跑一遍 `python -m compileall -q imgproc.py tools` 和 `python -m unittest discover -s tests -v`
 
 ## 提交信息
 

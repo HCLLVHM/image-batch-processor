@@ -27,6 +27,9 @@ jobs:
       - name: 语法检查（全量字节编译）
         run: python -m compileall -q imgproc.py tools
 
+      - name: 单元测试（tools/）
+        run: python -m unittest discover -s tests -v
+
       - name: 工具脚本冒烟测试
         run: |
           python tools/labelme2yolo.py --help
