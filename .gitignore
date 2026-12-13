@@ -5,8 +5,15 @@ dist/
 *.egg-info/
 .venv/
 venv/
+
+# 模型权重体积大，不入库
 *.pt
 *.pth
-*.exe
+
+# 运行时产生的密钥与日志
+.imgproc_ai_secret
 *.log
 .DS_Store
+
+# 但发布用的预编译 exe 要放行
+!release/*.exe

@@ -2,7 +2,7 @@
 
 批量处理商品图 / 零件图 / 产品图的桌面工具：一次处理成百上千张，本地算法就能跑，需要更干净的结果时可以接 YOLO + SAM 做智能裁切。
 
-纯 Python + Tkinter 单文件实现，无需安装、无需联网（AI 功能除外），界面支持 **中文 / English / Tiếng Việt**。
+纯 Python + Tkinter 单文件实现，界面支持 **中文 / English / Tiếng Việt**。
 
 ## 功能
 
@@ -10,26 +10,39 @@
 | --- | --- |
 | 尺寸 | 目标尺寸（如 800x800）、按百分比等比缩放、旋转、背景色填充 |
 | 裁切 | 5 种裁切策略、居中裁切、手动框选、AI 智能裁切（YOLO 检测 + SAM 分割） |
-| 增强 | 亮度、对比度调节 |
+| 增强 | 亮度、对比度、饱和度、圆角、描边 |
 | 输出 | 水印、格式转换（jpg / png / webp / bmp / tif） |
 | 批量 | 递归子文件夹、多线程并发、同名冲突检测与自动改名 |
-| 体验 | 预设保存、暗黑模式、三语界面、实时日志 |
+| 体验 | 预设保存、暗黑模式、三语界面、实时日志、断点停止 |
 
 ## 快速开始
 
-```bash
-# 1. 环境（Python 3.9+）
-pip install -r requirements.txt
+### 方式一：直接用打包好的 exe（免安装 Python）
 
-# 2. 运行
+下载 [`release/ImgProc_V15_Multi_Lite.exe`](release/ImgProc_V15_Multi_Lite.exe)，双击运行。
+
+> 这是**轻量版**：包含全部基础图像处理，体积小、启动快，但**不含** AI 裁切所需的 torch / ultralytics。
+> 需要 AI 裁切时请用下面的源码方式。
+
+### 方式二：从源码运行
+
+```bash
+# Python 3.9+
+pip install -r requirements.txt
 python imgproc.py
 ```
 
 Windows 下也可以直接双击 `run.bat`。
 
+## 文档
+
+- [使用说明](docs/使用说明.md) —— 三种启动方式、完整操作流程、设置项、AI 精修、配置文件、常见问题
+- [模型训练与部署](docs/模型训练.md) —— 标注、切分、训练专用 YOLO 模型，以及放回程序生效的方法
+
 ## 可选：AI 智能裁切
 
-仓库里**不包含模型文件**（体积太大）。需要 AI 裁切时，自己下载后放到程序目录：
+仓库里**不包含模型文件**（体积太大）。需要 AI 裁切时，自己下载后放到**程序同目录**
+（`imgproc.py` 或 exe 所在目录），程序启动时会自动扫描该目录下的 `*.pt` / `*.pth`：
 
 | 模型 | 用途 | 来源 |
 | --- | --- | --- |
@@ -44,7 +57,10 @@ pip install torch torchvision
 pip install git+https://github.com/facebookresearch/segment-anything.git
 ```
 
-不装这些依赖、不放模型，程序仍可正常启动，只是 AI 裁切不可用。
+不装这些依赖、不放模型，程序仍可正常启动，只是 AI 裁切不可用（自动降级到图库 / 色差算法）。
+
+自带通用模型只认 80 类常见物体，遇到具体产品容易框偏；自己训练专用权重见
+[模型训练与部署](docs/模型训练.md)。仓库里的 `dataset/examples/` 是可直接跑通格式的最小样例。
 
 ## 打包
 
@@ -58,6 +74,8 @@ pyinstaller Lite.spec
 pyinstaller AI.spec
 ```
 
+产物在 `dist/`（已加入 .gitignore）。`release/` 里那份 exe 就是 Lite 配置打包出来的。
+
 ## 配置文件
 
 运行时的预设、尺寸预设、界面配置保存在用户目录（不会写进仓库）：
@@ -67,17 +85,28 @@ pyinstaller AI.spec
 - `~/.imgtool_config_v130.json`
 - `~/.imgtool_library_v130.json`
 
+云端 AI 精修的 API Key 用 Windows DPAPI 加密后存在程序目录的 `.imgproc_ai_secret`，
+不进配置文件、不上传。
+
 ## 目录结构
 
 ```
-imgproc.py        主程序（单文件，约 3800 行）
-icon.ico          图标
-Lite.spec         PyInstaller 轻量版打包配置
-AI.spec           PyInstaller 完整版打包配置
-run.bat           Windows 启动脚本
-requirements.txt  依赖
+imgproc.py            主程序（单文件，约 3800 行）
+run.bat               Windows 启动脚本
+requirements.txt      依赖
+icon.ico              图标
+Lite.spec             PyInstaller 轻量版打包配置
+AI.spec               PyInstaller 完整版打包配置
+docs/                 使用说明、模型训练文档
+tools/                labelme2yolo.py / split_dataset.py / train_yolo.py
+dataset/examples/     演示数据集（3 张图 + YOLO 标注）
+release/              预编译的轻量版 exe
 ```
 
 ## License
 
-MIT
+本项目源码以 **MIT** 发布，见 [LICENSE](LICENSE)。
+
+注意：可选的 AI 依赖 [ultralytics](https://github.com/ultralytics/ultralytics)（YOLOv8）为 **AGPL-3.0**，
+其预训练权重同许可；Segment Anything 为 Apache-2.0。
+分发含 YOLO 的版本前请自行评估 AGPL 义务，纯本地使用不受影响。
