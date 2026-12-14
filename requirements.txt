@@ -2,7 +2,7 @@ Pillow>=9.0.0,<12
 numpy>=1.21
 
 # 可选：更快的基础图像处理（不装也能跑）
-opencv-python>=4.5,<5
+opencv-python>=5.1.0.95,<6
 
 # 可选：AI 智能裁切（体积很大，按需安装）
 # ultralytics>=8.0.0
