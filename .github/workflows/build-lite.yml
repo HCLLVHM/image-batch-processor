@@ -2,6 +2,21 @@ name: Build Lite Executable
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag, e.g. v1.0.0"
+        required: true
+        default: "v1.0.0"
+      create_release:
+        description: "Create a GitHub Release from this build"
+        required: true
+        type: boolean
+        default: false
+      draft:
+        description: "Create the release as a draft"
+        required: true
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -9,6 +24,8 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -21,6 +38,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller
 
+      - name: Run checks
+        run: |
+          python -m compileall -q imgproc.py tools
+          python -m unittest discover -s tests -v
+
       - name: Build with Lite.spec
         run: pyinstaller --noconfirm --clean Lite.spec
 
@@ -30,9 +52,59 @@ jobs:
           Get-Item dist/ImgProc_Lite.exe | Format-List Name,Length
           Get-FileHash dist/ImgProc_Lite.exe -Algorithm SHA256
 
+      - name: Package release archive
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.release_tag }}"
+          if ($tag -notmatch '^v\d+\.\d+\.\d+([-.][0-9A-Za-z.-]+)?$') {
+            throw "Invalid release tag: $tag (expected e.g. v1.0.0)"
+          }
+          $stage = "dist/release-package"
+          New-Item -ItemType Directory -Force -Path "$stage/docs/screenshots" | Out-Null
+          Copy-Item "dist/ImgProc_Lite.exe", "README.md", "README.en.md", "CHANGELOG.md", "LICENSE", "SECURITY.md" -Destination $stage
+          Copy-Item "docs/使用说明.md", "docs/模型训练.md" -Destination "$stage/docs"
+          Copy-Item "docs/screenshots/main.png" -Destination "$stage/docs/screenshots/main.png"
+          $archive = "dist/ImgProc-Lite-$tag.zip"
+          Compress-Archive -Path "$stage/*" -DestinationPath $archive -CompressionLevel Optimal
+          $hash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path $archive -Leaf)" | Set-Content -Encoding ascii -Path "dist/SHA256SUMS.txt"
+          Get-Item $archive | Format-List Name,Length
+          Get-Content "dist/SHA256SUMS.txt"
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: ImgProc_Lite
-          path: dist/ImgProc_Lite.exe
+          path: |
+            dist/ImgProc_Lite.exe
+            dist/ImgProc-Lite-*.zip
+            dist/SHA256SUMS.txt
           if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: ${{ inputs.create_release }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          DRAFT: ${{ inputs.draft }}
+        run: |
+          $notes = @"
+          Windows Lite build of Image Batch Processor $env:TAG.
+
+          - Local image processing works without extra dependencies.
+          - AI cropping requires optional YOLO + SAM weights; see docs/模型训练.md.
+          - Verify downloads with SHA256SUMS.txt.
+          - Usage guide (Chinese): docs/使用说明.md. Source and build steps: README.md / README.en.md.
+
+          Source: https://github.com/HCLLVHM/image-batch-processor
+          "@
+          Set-Content -Path "dist/release-notes.md" -Value $notes -Encoding utf8
+          $ghArgs = @("release", "create", $env:TAG,
+            "dist/ImgProc-Lite-$env:TAG.zip",
+            "dist/SHA256SUMS.txt",
+            "--title", "Image Batch Processor Lite $env:TAG",
+            "--notes-file", "dist/release-notes.md",
+            "--target", "${{ github.sha }}")
+          if ($env:DRAFT -eq "true") { $ghArgs += "--draft" }
+          & gh @ghArgs

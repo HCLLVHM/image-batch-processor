@@ -2,7 +2,7 @@
 
 ## 报告问题
 
-请使用 [issue 模板](.github/ISSUE_TEMPLATE/bug_report.md)，并尽量附上：
+请使用 [issue 模板](https://github.com/HCLLVHM/image-batch-processor/issues/new/choose)，并尽量附上：
 
 - 程序版本（标题栏）与运行方式（exe / 源码 / run.bat）
 - Windows 版本与 Python 版本（源码运行时）

@@ -2,6 +2,11 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 变更
+- 完善手动发布工作流：一次完成测试、Lite 打包、生成 `ImgProc-Lite-<tag>.zip` 与 `SHA256SUMS.txt`，并可按需创建 GitHub Release（默认草稿）
+
 ## [1.0.0] - 2026-12-13
 
 首次公开发布。

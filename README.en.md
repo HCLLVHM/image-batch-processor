@@ -40,7 +40,7 @@ python imgproc.py
 
 On Windows you can also double-click `run.bat`.
 
-> No prebuilt executable is attached to the repository yet. Maintainers can manually run the **Build Lite Executable** workflow in GitHub Actions to get the Lite build artifact, or follow the Building section below; once a release is published, the executable can be downloaded from Releases.
+> No prebuilt executable is committed to this repository. Maintainers can manually run the **Build Lite Executable** workflow in GitHub Actions: by default it only uploads the build artifact; enabling `create_release` packages `ImgProc-Lite-<tag>.zip` with `SHA256SUMS.txt` and creates a GitHub Release (draft by default). You can also follow the Building section below to build locally.
 
 ## Documentation
 
@@ -84,7 +84,7 @@ pyinstaller Lite.spec
 pyinstaller AI.spec
 ```
 
-Output goes to `dist/` (git-ignored). The Lite spec produces `dist/ImgProc_Lite.exe`; maintainers can build it manually through the **Build Lite Executable** workflow in GitHub Actions.
+Output goes to `dist/` (git-ignored). The Lite spec produces `dist/ImgProc_Lite.exe`; maintainers can use the manual **Build Lite Executable** workflow in GitHub Actions to build the executable or enable `create_release` to publish a zip archive with `SHA256SUMS.txt`.
 
 ## Configuration files
 

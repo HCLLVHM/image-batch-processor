@@ -38,7 +38,7 @@ python imgproc.py
 
 Windows 下也可以直接双击 `run.bat`。
 
-> 当前仓库还没有附带预编译的 exe。维护者可以在 GitHub Actions 中手动运行 **Build Lite Executable** 工作流获取轻量版构建产物，或按下方「打包」章节自行打包；发布到 Releases 后可直接下载。
+> 仓库不提交预编译的 exe。维护者可在 GitHub Actions 手动运行 **Build Lite Executable** 工作流：默认只生成构建产物；勾选 `create_release` 后会打包 `ImgProc-Lite-<tag>.zip` 与 `SHA256SUMS.txt` 并发到 Releases（默认先建草稿）。也可以按下方「打包」章节自行打包。
 
 ## 文档
 
@@ -80,7 +80,7 @@ pyinstaller Lite.spec
 pyinstaller AI.spec
 ```
 
-产物在 `dist/`（已加入 .gitignore）。轻量版默认生成 `dist/ImgProc_Lite.exe`；维护者可通过 Actions 的 **Build Lite Executable** 手动工作流获取构建产物。
+产物在 `dist/`（已加入 .gitignore）。轻量版默认生成 `dist/ImgProc_Lite.exe`；维护者可通过 Actions 的 **Build Lite Executable** 手动工作流生成构建产物，或勾选 `create_release` 自动打包发布版压缩包与 `SHA256SUMS.txt`。
 
 ## 配置文件
 
@@ -109,7 +109,7 @@ dataset/examples/     演示数据集（3 张图 + YOLO 标注）
 .github/              CI 工作流与 issue 模板
 ```
 
-预编译的 exe 不放进仓库（体积原因）；当前仓库尚未发布预编译包，发布到 [Releases](https://github.com/HCLLVHM/image-batch-processor/releases) 后可从该页面下载。
+预编译的 exe 不放进仓库（体积原因）。维护者可通过 **Build Lite Executable** 工作流生成 `ImgProc-Lite-<tag>.zip` 与 `SHA256SUMS.txt`，发布到 [Releases](https://github.com/HCLLVHM/image-batch-processor/releases) 后即可在该页面下载。
 
 ## 参与贡献
 
