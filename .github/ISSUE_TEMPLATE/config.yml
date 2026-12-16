@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage guide / 使用说明
+    url: https://github.com/HCLLVHM/image-batch-processor/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md
+    about: Startup options, full workflow, AI cropping, config files, and FAQ
+  - name: Project page
+    url: https://www.labdrop.top/image-batch-processor.html
+    about: Screenshots, features, and usage overview
+  - name: Report a security vulnerability
+    url: https://github.com/HCLLVHM/image-batch-processor/security/advisories/new
+    about: Please do not disclose security issues in public issues

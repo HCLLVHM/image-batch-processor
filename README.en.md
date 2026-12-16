@@ -6,6 +6,12 @@ AI-powered cropping.
 
 Single-file Python + Tkinter app. UI is available in **Chinese / English / Tiếng Việt**.
 
+[![CI](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+
+Project page: [www.labdrop.top/image-batch-processor.html](https://www.labdrop.top/image-batch-processor.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 > 中文说明见 [README.md](README.md)
 
 <p align="center"><img src="docs/screenshots/main.png" alt="Main window" width="100%" /></p>
@@ -24,23 +30,17 @@ Single-file Python + Tkinter app. UI is available in **Chinese / English / Tiế
 
 ## Quick start
 
-### Option 1 — prebuilt exe (no Python required)
-
-Download the latest `ImgProc_V15_Multi_Lite.exe` from
-[Releases](https://github.com/HCLLVHM/image-batch-processor/releases/latest) and double-click it.
-
-> This is the **Lite** build: all basic image processing, small and fast, but it does **not** bundle
-> torch / ultralytics, so AI cropping is unavailable. Use the source route below for that.
-
-### Option 2 — run from source
+### Run from source
 
 ```bash
-# Python 3.9+
+# Python 3.10+
 pip install -r requirements.txt
 python imgproc.py
 ```
 
 On Windows you can also double-click `run.bat`.
+
+> No prebuilt executable is attached to the repository yet. Maintainers can manually run the **Build Lite Executable** workflow in GitHub Actions to get the Lite build artifact, or follow the Building section below; once a release is published, the executable can be downloaded from Releases.
 
 ## Documentation
 
@@ -84,7 +84,7 @@ pyinstaller Lite.spec
 pyinstaller AI.spec
 ```
 
-Output goes to `dist/` (git-ignored). The exe attached to Releases is built with the Lite spec.
+Output goes to `dist/` (git-ignored). The Lite spec produces `dist/ImgProc_Lite.exe`; maintainers can build it manually through the **Build Lite Executable** workflow in GitHub Actions.
 
 ## Configuration files
 

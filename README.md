@@ -6,6 +6,12 @@
 
 > English README: [README.en.md](README.en.md)
 
+[![CI](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+
+项目主页：[www.labdrop.top/image-batch-processor.html](https://www.labdrop.top/image-batch-processor.html) · [更新日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [安全问题](SECURITY.md)
+
 <p align="center"><img src="docs/screenshots/main.png" alt="界面截图" width="100%" /></p>
 <p align="center"><sub>主界面：左侧是参数区（尺寸 / 裁切 / 旋转 / 缩放 / 手动裁剪），右侧实时预览，底部一键批量处理</sub></p>
 
@@ -22,22 +28,17 @@
 
 ## 快速开始
 
-### 方式一：直接用打包好的 exe（免安装 Python）
-
-到 [Releases](https://github.com/HCLLVHM/image-batch-processor/releases/latest) 下载 `ImgProc_V15_Multi_Lite.exe`，双击运行。
-
-> 这是**轻量版**：包含全部基础图像处理，体积小、启动快，但**不含** AI 裁切所需的 torch / ultralytics。
-> 需要 AI 裁切时请用下面的源码方式。
-
-### 方式二：从源码运行
+### 从源码运行
 
 ```bash
-# Python 3.9+
+# 需要 Python 3.10+
 pip install -r requirements.txt
 python imgproc.py
 ```
 
 Windows 下也可以直接双击 `run.bat`。
+
+> 当前仓库还没有附带预编译的 exe。维护者可以在 GitHub Actions 中手动运行 **Build Lite Executable** 工作流获取轻量版构建产物，或按下方「打包」章节自行打包；发布到 Releases 后可直接下载。
 
 ## 文档
 
@@ -79,7 +80,7 @@ pyinstaller Lite.spec
 pyinstaller AI.spec
 ```
 
-产物在 `dist/`（已加入 .gitignore）。`release/` 里那份 exe 就是 Lite 配置打包出来的。
+产物在 `dist/`（已加入 .gitignore）。轻量版默认生成 `dist/ImgProc_Lite.exe`；维护者可通过 Actions 的 **Build Lite Executable** 手动工作流获取构建产物。
 
 ## 配置文件
 
@@ -108,7 +109,11 @@ dataset/examples/     演示数据集（3 张图 + YOLO 标注）
 .github/              CI 工作流与 issue 模板
 ```
 
-预编译的 exe 不放进仓库（体积原因），统一走 [Releases](https://github.com/HCLLVHM/image-batch-processor/releases) 下载。
+预编译的 exe 不放进仓库（体积原因）；当前仓库尚未发布预编译包，发布到 [Releases](https://github.com/HCLLVHM/image-batch-processor/releases) 后可从该页面下载。
+
+## 参与贡献
+
+欢迎提交问题与建议：请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [SECURITY.md](SECURITY.md)，通过 [Issue 模板](https://github.com/HCLLVHM/image-batch-processor/issues/new/choose) 反馈；变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## License
 

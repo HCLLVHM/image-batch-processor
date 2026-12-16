@@ -1,0 +1,38 @@
+name: Build Lite Executable
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build with Lite.spec
+        run: pyinstaller --noconfirm --clean Lite.spec
+
+      - name: Verify executable and print SHA-256
+        shell: pwsh
+        run: |
+          Get-Item dist/ImgProc_Lite.exe | Format-List Name,Length
+          Get-FileHash dist/ImgProc_Lite.exe -Algorithm SHA256
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ImgProc_Lite
+          path: dist/ImgProc_Lite.exe
+          if-no-files-found: error
