@@ -5,7 +5,7 @@
 ## [Unreleased]
 
 ### 变更
-- 完善手动发布工作流：一次完成测试、Lite 打包、生成 `ImgProc-Lite-<tag>.zip` 与 `SHA256SUMS.txt`，并可按需创建 GitHub Release（默认草稿）
+- 完善发布工作流：推送 `v*` 标签或手动触发，一次完成测试、Lite 打包、生成 `ImgProc-Lite-<tag>.zip` 与 `SHA256SUMS.txt`，并创建 GitHub Release（手动触发默认草稿）
 
 ## [1.0.0] - 2026-12-13
 

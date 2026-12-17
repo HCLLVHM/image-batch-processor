@@ -1,6 +1,9 @@
 name: Build Lite Executable
 
 on:
+  push:
+    tags:
+      - "v*"
   workflow_dispatch:
     inputs:
       release_tag:
@@ -26,6 +29,10 @@ jobs:
     runs-on: windows-latest
     permissions:
       contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+      CREATE_RELEASE: ${{ github.event_name == 'push' || inputs.create_release }}
+      DRAFT: ${{ github.event_name != 'push' && inputs.draft }}
     steps:
       - uses: actions/checkout@v4
 
@@ -55,7 +62,7 @@ jobs:
       - name: Package release archive
         shell: pwsh
         run: |
-          $tag = "${{ inputs.release_tag }}"
+          $tag = $env:RELEASE_TAG
           if ($tag -notmatch '^v\d+\.\d+\.\d+([-.][0-9A-Za-z.-]+)?$') {
             throw "Invalid release tag: $tag (expected e.g. v1.0.0)"
           }
@@ -82,15 +89,14 @@ jobs:
           if-no-files-found: error
 
       - name: Create GitHub Release
-        if: ${{ inputs.create_release }}
+        if: env.CREATE_RELEASE == 'true'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.release_tag }}
-          DRAFT: ${{ inputs.draft }}
         run: |
+          $tag = $env:RELEASE_TAG
           $notes = @"
-          Windows Lite build of Image Batch Processor $env:TAG.
+          Windows Lite build of Image Batch Processor $tag.
 
           - Local image processing works without extra dependencies.
           - AI cropping requires optional YOLO + SAM weights; see docs/模型训练.md.
@@ -100,11 +106,10 @@ jobs:
           Source: https://github.com/HCLLVHM/image-batch-processor
           "@
           Set-Content -Path "dist/release-notes.md" -Value $notes -Encoding utf8
-          $ghArgs = @("release", "create", $env:TAG,
-            "dist/ImgProc-Lite-$env:TAG.zip",
+          $ghArgs = @("release", "create", $tag,
+            "dist/ImgProc-Lite-$tag.zip",
             "dist/SHA256SUMS.txt",
-            "--title", "Image Batch Processor Lite $env:TAG",
-            "--notes-file", "dist/release-notes.md",
-            "--target", "${{ github.sha }}")
+            "--title", "Image Batch Processor Lite $tag",
+            "--notes-file", "dist/release-notes.md")
           if ($env:DRAFT -eq "true") { $ghArgs += "--draft" }
           & gh @ghArgs
