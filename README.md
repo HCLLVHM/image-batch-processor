@@ -9,6 +9,7 @@
 [![CI](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Release](https://img.shields.io/github/v/release/HCLLVHM/image-batch-processor)](https://github.com/HCLLVHM/image-batch-processor/releases/latest)
 
 项目主页：[www.labdrop.top/image-batch-processor.html](https://www.labdrop.top/image-batch-processor.html) · [更新日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [安全问题](SECURITY.md)
 
@@ -28,6 +29,15 @@
 
 ## 快速开始
 
+### 直接下载（推荐普通用户）
+
+前往 [Release v1.0.0](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0) 下载 Windows Lite 版：
+
+- [ImgProc-Lite-v1.0.0.zip](https://github.com/HCLLVHM/image-batch-processor/releases/download/v1.0.0/ImgProc-Lite-v1.0.0.zip)（71.9 MB）——解压后双击 `ImgProc_Lite.exe`，无需安装 Python。
+- [SHA256SUMS.txt](https://github.com/HCLLVHM/image-batch-processor/releases/download/v1.0.0/SHA256SUMS.txt) 用于校验压缩包。
+
+Lite 版包含基础批量处理功能；AI 智能裁切仍需从源码运行并自行准备 YOLO + SAM 权重。
+
 ### 从源码运行
 
 ```bash
@@ -38,7 +48,7 @@ python imgproc.py
 
 Windows 下也可以直接双击 `run.bat`。
 
-> 仓库不提交预编译的 exe。维护者可在 GitHub Actions 手动运行 **Build Lite Executable** 工作流：默认只生成构建产物；勾选 `create_release` 后会打包 `ImgProc-Lite-<tag>.zip` 与 `SHA256SUMS.txt` 并发到 Releases（默认先建草稿）。也可以按下方「打包」章节自行打包。
+> 仓库不提交预编译的 exe；上方 Release 由 GitHub Actions 从标签构建。维护者推送 `v*` 标签即可自动打包并发布；也可手动运行 **Build Lite Executable** 工作流（默认只生成构建产物，勾选 `create_release` 才会创建 Release，默认草稿）。也可以按下方「打包」章节自行打包。
 
 ## 文档
 
@@ -109,7 +119,7 @@ dataset/examples/     演示数据集（3 张图 + YOLO 标注）
 .github/              CI 工作流与 issue 模板
 ```
 
-预编译的 exe 不放进仓库（体积原因）。维护者可通过 **Build Lite Executable** 工作流生成 `ImgProc-Lite-<tag>.zip` 与 `SHA256SUMS.txt`，发布到 [Releases](https://github.com/HCLLVHM/image-batch-processor/releases) 后即可在该页面下载。
+预编译的 exe 不放进仓库（体积原因）。Windows Lite 版压缩包与校验文件见 [v1.0.0 Release](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0)；维护者可通过推送 `v*` 标签或 **Build Lite Executable** 工作流构建新版本。
 
 ## 参与贡献
 

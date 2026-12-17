@@ -11,6 +11,9 @@
 
 首次公开发布。
 
+### 发布
+- Windows Lite 版已发布到 [GitHub Releases v1.0.0](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0)：`ImgProc-Lite-v1.0.0.zip`、`SHA256SUMS.txt`
+
 ### 新增
 - 单文件 Tkinter 图形界面，三语（中文 / English / Tiếng Việt）
 - 尺寸：目标尺寸、百分比缩放、旋转、背景色填充

@@ -9,6 +9,7 @@ Single-file Python + Tkinter app. UI is available in **Chinese / English / Tiế
 [![CI](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Release](https://img.shields.io/github/v/release/HCLLVHM/image-batch-processor)](https://github.com/HCLLVHM/image-batch-processor/releases/latest)
 
 Project page: [www.labdrop.top/image-batch-processor.html](https://www.labdrop.top/image-batch-processor.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -30,6 +31,15 @@ Project page: [www.labdrop.top/image-batch-processor.html](https://www.labdrop.t
 
 ## Quick start
 
+### Download (recommended for most users)
+
+Grab the Windows Lite build from [Release v1.0.0](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0):
+
+- [ImgProc-Lite-v1.0.0.zip](https://github.com/HCLLVHM/image-batch-processor/releases/download/v1.0.0/ImgProc-Lite-v1.0.0.zip) (71.9 MB) — unzip and run `ImgProc_Lite.exe`; no Python installation required.
+- [SHA256SUMS.txt](https://github.com/HCLLVHM/image-batch-processor/releases/download/v1.0.0/SHA256SUMS.txt) to verify the archive.
+
+The Lite build covers the built-in local processing features. AI cropping still requires running from source with your own YOLO + SAM weights.
+
 ### Run from source
 
 ```bash
@@ -40,7 +50,7 @@ python imgproc.py
 
 On Windows you can also double-click `run.bat`.
 
-> No prebuilt executable is committed to this repository. Maintainers can manually run the **Build Lite Executable** workflow in GitHub Actions: by default it only uploads the build artifact; enabling `create_release` packages `ImgProc-Lite-<tag>.zip` with `SHA256SUMS.txt` and creates a GitHub Release (draft by default). You can also follow the Building section below to build locally.
+> No prebuilt executable is committed to this repository; the release above is built and published by GitHub Actions. Maintainers can push a `v*` tag to publish automatically, or run **Build Lite Executable** manually (artifact only by default; enable `create_release` to create a Release, draft by default). You can also follow the Building section below to build locally.
 
 ## Documentation
 
@@ -84,7 +94,7 @@ pyinstaller Lite.spec
 pyinstaller AI.spec
 ```
 
-Output goes to `dist/` (git-ignored). The Lite spec produces `dist/ImgProc_Lite.exe`; maintainers can use the manual **Build Lite Executable** workflow in GitHub Actions to build the executable or enable `create_release` to publish a zip archive with `SHA256SUMS.txt`.
+Output goes to `dist/` (git-ignored). The Lite spec produces `dist/ImgProc_Lite.exe`; pushing a `v*` tag or running the **Build Lite Executable** workflow in GitHub Actions builds and publishes the zip archive with `SHA256SUMS.txt`.
 
 ## Configuration files
 
