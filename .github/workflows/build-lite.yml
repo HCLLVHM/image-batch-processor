@@ -30,6 +30,8 @@ jobs:
     permissions:
       contents: write
     env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
       RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
       CREATE_RELEASE: ${{ github.event_name == 'push' || inputs.create_release }}
       DRAFT: ${{ github.event_name != 'push' && inputs.draft }}
