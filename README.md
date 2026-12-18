@@ -9,7 +9,7 @@
 [![CI](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Release](https://img.shields.io/github/v/release/HCLLVHM/image-batch-processor)](https://github.com/HCLLVHM/image-batch-processor/releases/latest)
+[![Release](https://img.shields.io/badge/Release-V15.28-2ea44f?style=flat-square)](https://assets.labdrop.top/apps/image-batch-processor/latest.json)
 
 项目主页：[www.labdrop.top/image-batch-processor.html](https://www.labdrop.top/image-batch-processor.html) · [更新日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [安全问题](SECURITY.md)
 
@@ -31,10 +31,11 @@
 
 ### 直接下载（推荐普通用户）
 
-前往 [Release v1.0.0](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0) 下载 Windows Lite 版：
+前往下载站获取最新 Windows Lite 版 **V15.28**：
 
-- [ImgProc-Lite-v1.0.0.zip](https://github.com/HCLLVHM/image-batch-processor/releases/download/v1.0.0/ImgProc-Lite-v1.0.0.zip)（71.9 MB）——解压后双击 `ImgProc_Lite.exe`，无需安装 Python。
-- [SHA256SUMS.txt](https://github.com/HCLLVHM/image-batch-processor/releases/download/v1.0.0/SHA256SUMS.txt) 用于校验压缩包。
+- [ImgProc_V15.28_Multi_Lite.exe](https://assets.labdrop.top/apps/image-batch-processor/releases/15.28/ImgProc_V15.28_Multi_Lite.exe)（约 72 MB）——下载后直接运行，无需安装 Python。
+- [latest.json](https://assets.labdrop.top/apps/image-batch-processor/latest.json) ——版本清单，包含版本号、下载地址、文件大小与 SHA-256。
+- 旧版 v1.0.0 仍保留在 [GitHub Releases v1.0.0](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0)。
 
 Lite 版包含基础批量处理功能；AI 智能裁切仍需从源码运行并自行准备 YOLO + SAM 权重。
 

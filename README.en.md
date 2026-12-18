@@ -9,7 +9,7 @@ Single-file Python + Tkinter app. UI is available in **Chinese / English / Tiế
 [![CI](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Release](https://img.shields.io/github/v/release/HCLLVHM/image-batch-processor)](https://github.com/HCLLVHM/image-batch-processor/releases/latest)
+[![Release](https://img.shields.io/badge/Release-V15.28-2ea44f?style=flat-square)](https://assets.labdrop.top/apps/image-batch-processor/latest.json)
 
 Project page: [www.labdrop.top/image-batch-processor.html](https://www.labdrop.top/image-batch-processor.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -33,10 +33,11 @@ Project page: [www.labdrop.top/image-batch-processor.html](https://www.labdrop.t
 
 ### Download (recommended for most users)
 
-Grab the Windows Lite build from [Release v1.0.0](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0):
+Grab the latest Windows Lite build **V15.28** from the download hub:
 
-- [ImgProc-Lite-v1.0.0.zip](https://github.com/HCLLVHM/image-batch-processor/releases/download/v1.0.0/ImgProc-Lite-v1.0.0.zip) (71.9 MB) — unzip and run `ImgProc_Lite.exe`; no Python installation required.
-- [SHA256SUMS.txt](https://github.com/HCLLVHM/image-batch-processor/releases/download/v1.0.0/SHA256SUMS.txt) to verify the archive.
+- [ImgProc_V15.28_Multi_Lite.exe](https://assets.labdrop.top/apps/image-batch-processor/releases/15.28/ImgProc_V15.28_Multi_Lite.exe) (about 72 MB) — run it directly; no Python installation required.
+- [latest.json](https://assets.labdrop.top/apps/image-batch-processor/latest.json) — release manifest with version, download URL, file size, and SHA-256.
+- The older v1.0.0 build remains available on [GitHub Releases v1.0.0](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0).
 
 The Lite build covers the built-in local processing features. AI cropping still requires running from source with your own YOLO + SAM weights.
 
