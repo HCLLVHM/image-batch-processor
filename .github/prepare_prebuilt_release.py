@@ -8,7 +8,7 @@ import re
 root = pathlib.Path(__file__).resolve().parent.parent
 cfg = json.loads((root / ".github" / "prebuilt-release.json").read_text(encoding="utf-8"))
 tag = str(cfg.get("tag", "")).strip()
-if not re.match(r"^v\d+\.\d+\.\d+$", tag):
+if not re.fullmatch(r"v[0-9]+[.][0-9]+[.][0-9]+", tag):
     raise SystemExit("invalid release tag: %r" % tag)
 assets = cfg.get("assets") or []
 if not assets:
