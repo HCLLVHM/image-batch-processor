@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   sync:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name || '', 'v15.') == false
     runs-on: ubuntu-latest
     steps:
       - name: Check R2 secrets
