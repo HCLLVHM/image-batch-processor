@@ -34,10 +34,11 @@
 前往下载站获取最新 Windows Lite 版 **V15.28**：
 
 - [ImgProc_V15.28_Multi_Lite.exe](https://assets.labdrop.top/apps/image-batch-processor/releases/15.28/ImgProc_V15.28_Multi_Lite.exe)（约 72 MB）——下载后直接运行，无需安装 Python。
+- [ImgProc_V15.28_Multi_AI.zip](https://assets.labdrop.top/apps/image-batch-processor-ai/releases/15.28/ImgProc_V15.28_Multi_AI.zip)（约 916 MB）——完整 AI 版，含 AI 裁切所需的模型依赖，解压后运行。
 - [latest.json](https://assets.labdrop.top/apps/image-batch-processor/latest.json) ——版本清单，包含版本号、下载地址、文件大小与 SHA-256。
 - 旧版 v1.0.0 仍保留在 [GitHub Releases v1.0.0](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0)。
 
-Lite 版包含基础批量处理功能；AI 智能裁切仍需从源码运行并自行准备 YOLO + SAM 权重。
+Lite 版包含基础批量处理功能；需要开箱即用的 AI 智能裁切可下载 AI 版压缩包（约 916 MB，解压后运行），或在源码环境中自行准备 YOLO + SAM 权重。
 
 ### 从源码运行
 
@@ -53,7 +54,7 @@ Windows 下也可以直接双击 `run.bat`。
 
 ## 文档
 
-- [使用说明](docs/使用说明.md) —— 三种启动方式、完整操作流程、设置项、AI 精修、配置文件、常见问题
+- [使用说明](docs/使用说明.md) —— 四种启动方式、完整操作流程、设置项、AI 精修、配置文件、常见问题
 - [模型训练与部署](docs/模型训练.md) —— 标注、切分、训练专用 YOLO 模型，以及放回程序生效的方法
 
 ## 可选：AI 智能裁切

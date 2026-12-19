@@ -6,6 +6,7 @@
 
 ### 发布
 - 当前最新 Windows Lite 版已发布到 [assets.labdrop.top](https://assets.labdrop.top/apps/image-batch-processor/releases/15.28/ImgProc_V15.28_Multi_Lite.exe)：`ImgProc_V15.28_Multi_Lite.exe`（75,774,897 字节，SHA-256 `126d6253deef2144250868b3938ea0b01ed2d8f6ca0b6f9021aebf8ba1f497df`），并生成 [latest.json](https://assets.labdrop.top/apps/image-batch-processor/latest.json)。
+- AI 完整版已发布到 [assets.labdrop.top](https://assets.labdrop.top/apps/image-batch-processor-ai/releases/15.28/ImgProc_V15.28_Multi_AI.zip)：`ImgProc_V15.28_Multi_AI.zip`（915,999,215 字节，SHA-256 `deffe57440e098c83eb41f04a81b2d044031052f8aa74c157b8e03e76c981660`），包含 AI 模型依赖，解压后运行。
 - V15.28 为当前最新发行构建；本仓库源码仍对应 v1.0.0 公开基线。
 
 ## [Unreleased]

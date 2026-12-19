@@ -36,10 +36,11 @@ Project page: [www.labdrop.top/image-batch-processor.html](https://www.labdrop.t
 Grab the latest Windows Lite build **V15.28** from the download hub:
 
 - [ImgProc_V15.28_Multi_Lite.exe](https://assets.labdrop.top/apps/image-batch-processor/releases/15.28/ImgProc_V15.28_Multi_Lite.exe) (about 72 MB) — run it directly; no Python installation required.
+- [ImgProc_V15.28_Multi_AI.zip](https://assets.labdrop.top/apps/image-batch-processor-ai/releases/15.28/ImgProc_V15.28_Multi_AI.zip) (about 916 MB) — full AI edition, includes the model dependencies for AI cropping; unzip and run.
 - [latest.json](https://assets.labdrop.top/apps/image-batch-processor/latest.json) — release manifest with version, download URL, file size, and SHA-256.
 - The older v1.0.0 build remains available on [GitHub Releases v1.0.0](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0).
 
-The Lite build covers the built-in local processing features. AI cropping still requires running from source with your own YOLO + SAM weights.
+The Lite build covers the built-in local processing features. For ready-to-use AI cropping, download the AI edition bundle (about 916 MB, unzip and run), or run from source with your own YOLO + SAM weights.
 
 ### Run from source
 
