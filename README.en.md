@@ -9,7 +9,7 @@ Single-file Python + Tkinter app. UI is available in **Chinese / English / Tiế
 [![CI](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/HCLLVHM/image-batch-processor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Release](https://img.shields.io/badge/Release-V15.28-2ea44f?style=flat-square)](https://assets.labdrop.top/apps/image-batch-processor/latest.json)
+[![Release](https://img.shields.io/badge/Release-V15.28-2ea44f?style=flat-square)](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v15.28)
 
 Project page: [www.labdrop.top/image-batch-processor.html](https://www.labdrop.top/image-batch-processor.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -33,11 +33,11 @@ Project page: [www.labdrop.top/image-batch-processor.html](https://www.labdrop.t
 
 ### Download (recommended for most users)
 
-Grab the latest Windows Lite build **V15.28** from the download hub:
+Grab the latest Windows Lite and AI builds **V15.28** from [GitHub Releases v15.28](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v15.28):
 
-- [ImgProc_V15.28_Multi_Lite.exe](https://assets.labdrop.top/apps/image-batch-processor/releases/15.28/ImgProc_V15.28_Multi_Lite.exe) (about 72 MB) — run it directly; no Python installation required.
-- [ImgProc_V15.28_Multi_AI.zip](https://assets.labdrop.top/apps/image-batch-processor-ai/releases/15.28/ImgProc_V15.28_Multi_AI.zip) (about 916 MB) — full AI edition, includes the model dependencies for AI cropping; unzip and run.
-- [latest.json](https://assets.labdrop.top/apps/image-batch-processor/latest.json) — release manifest with version, download URL, file size, and SHA-256.
+- [ImgProc_V15.28_Multi_Lite.exe](https://github.com/HCLLVHM/image-batch-processor/releases/download/v15.28/ImgProc_V15.28_Multi_Lite.exe) (about 72 MB) — run it directly; no Python installation required.
+- [ImgProc_V15.28_Multi_AI.zip](https://github.com/HCLLVHM/image-batch-processor/releases/download/v15.28/ImgProc_V15.28_Multi_AI.zip) (about 916 MB) — full AI edition, includes the model dependencies for AI cropping; unzip and run.
+- [SHA256SUMS.txt](https://github.com/HCLLVHM/image-batch-processor/releases/download/v15.28/SHA256SUMS.txt) — SHA-256 checksums for the release files.
 - The older v1.0.0 build remains available on [GitHub Releases v1.0.0](https://github.com/HCLLVHM/image-batch-processor/releases/tag/v1.0.0).
 
 The Lite build covers the built-in local processing features. For ready-to-use AI cropping, download the AI edition bundle (about 916 MB, unzip and run), or run from source with your own YOLO + SAM weights.
@@ -52,7 +52,7 @@ python imgproc.py
 
 On Windows you can also double-click `run.bat`.
 
-> No prebuilt executable is committed to this repository; the release above is built and published by GitHub Actions. Maintainers can push a `v*` tag to publish automatically, or run **Build Lite Executable** manually (artifact only by default; enable `create_release` to create a Release, draft by default). You can also follow the Building section below to build locally.
+> No prebuilt executable is committed to this repository; the release above is published by GitHub Actions. Prebuilt releases such as V15.28 are uploaded by the **Publish Prebuilt Release** workflow (triggered from `release-prebuilt/**` branches); other versions can still be built from source by pushing a `v*` tag (except `v15.*`) or running **Build Lite Executable** manually (artifact only by default; enable `create_release` to create a Release, draft by default). You can also follow the Building section below to build locally.
 
 ## Documentation
 
@@ -96,7 +96,7 @@ pyinstaller Lite.spec
 pyinstaller AI.spec
 ```
 
-Output goes to `dist/` (git-ignored). The Lite spec produces `dist/ImgProc_Lite.exe`; pushing a `v*` tag or running the **Build Lite Executable** workflow in GitHub Actions builds and publishes the zip archive with `SHA256SUMS.txt`.
+Output goes to `dist/` (git-ignored). The Lite spec produces `dist/ImgProc_Lite.exe`; pushing a `v*` tag (except `v15.*`) or running the **Build Lite Executable** workflow in GitHub Actions builds and publishes the zip archive with `SHA256SUMS.txt`.
 
 ## Configuration files
 
